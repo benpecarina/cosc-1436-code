@@ -1,0 +1,315 @@
+// savings goal tracker
+#include <iostream>
+#include <string>
+#include <iomanip>
+#include <limits>
+using namespace std;
+
+//using bool function for true or false
+// returns true if they equal the same string
+bool passwordCheck(string entered, string access){
+    return entered == access;
+
+}
+
+bool answerQuestion(string input, string expected){
+    return input == expected;
+}
+
+double calculateHourly(double hourlyRate, double hoursWorked){
+    return hourlyRate * hoursWorked;
+}
+
+double AfterTax(double grossPay, double taxRate){
+    double taxAmount = grossPay * (taxRate / 100.0);
+    return grossPay - taxAmount;
+}
+
+int main() {
+// set variables for user input and correct password
+    string password = "123" ;
+    string userPassword;
+
+// user enters password
+    cout << "enter your password " << endl;
+    getline(cin, userPassword);
+    bool correct = passwordCheck(userPassword, password);
+
+// while loop for user input if its wrong it keep trying til its right
+    while (!passwordCheck(userPassword, password) ){
+        cout << "incorrect key , try again.." << endl;
+        getline(cin, userPassword);
+    } 
+
+    cout << "access granted.\n";
+
+// prints out main menu
+    int column = 2;
+    int row = 3;
+    cout << "|" ;
+    for (int r = 1; r <= row; r++ ){
+        for(int col = 1; col <= column; col++) {
+            cout << setw(2) << " _____ ______"  ;
+        }
+        cout << setw(2) <<  "|";
+
+    }
+    cout <<"\n"<<setw(59) << "WELCOME TO SAVINGS GOAL TRACKER\n";
+    cout << setw(28) << "  _";
+    for (int s = 1; s <= 6; s++) {
+        for (int w =1; w <= 5; w++){
+            cout << "_";
+        }
+    }
+// Store a default description for users without a specific target.
+string goal = "General savings";
+
+// double allows a goal amount with cents, such as 500.50.
+// Start at 0 because users without a target won't enter an amount.
+double goalAmount = 0.0;
+
+// Store the user's yes/no response.
+string goalAnswer;
+
+cout << "\nDo you have a specific savings target? yes or no: ";
+cin >> goalAnswer;
+
+// Repeat while the response is neither "yes" nor "no".
+// && means BOTH comparisons must be true for the loop to repeat.
+while (goalAnswer != "yes" && goalAnswer != "no") {
+    cout << "Please enter yes or no: ";
+    cin >> goalAnswer;
+}
+
+bool hasGoal = answerQuestion(goalAnswer, "yes");
+
+if (hasGoal) {
+
+    // cin >> goalAnswer leaves the Enter/newline in the input.
+    // Remove it before getline so getline waits for a new answer.
+    // numeric_limits<streamsize>::max() supplies the largest
+    // streamsize value. For ignore(), this removes the count limit.
+    // '\n' tells ignore() to stop at the newline and discard it too.
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    cout << "What are you saving up for? ";
+    getline(cin, goal);
+
+    cout << "Enter your target amount: $";
+    cin >> goalAmount;
+
+    // Repeat if reading a number failed OR the amount is not positive.
+    while (cin.fail() || goalAmount <= 0) {
+
+        // Reset the error state so cin can read input again.
+        cin.clear();
+
+        // Discard the rest of the invalid input line.
+        // clear() comes first so ignore() can work after a failed read.
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+        cout << "Please enter a target amount greater than 0: $";
+        cin >> goalAmount;
+    }
+
+    // The amount was accepted.
+    // Discard anything remaining on its line before the next question.
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+}
+
+// If hasGoal is false, the if block is skipped.
+// goal remains "General savings", and goalAmount remains 0.
+// Your existing employment menu and switch go after this section
+
+// User picks 1-3 to answer the question
+    int choice;
+    cout << "\nHere some questions i need to ask......" << endl;
+    cout << "are you a (1)salary or (2)hourly or (3)Freelance?"<< endl;
+    cin >> choice; 
+
+//while loop to make sure the user inputs the right number
+// it will go forever if not correct input
+//cin.fail() checks if integer failed like if user inputs letters
+    while (cin.fail() || choice < 1 || choice > 3){
+
+        cin.clear(); // resets the inputs error state
+
+        //new attempts starts fresh after fail and clear.
+        cin.ignore(numeric_limits<streamsize>::max(),'\n'); 
+        
+        // ask question again
+        cout << "please enter 1, 2, or 3. ";
+        cin >> choice;
+    }
+// discards extra characters after the menu choice
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+// where the choices are happened
+    switch (choice){
+        case 1: 
+            cout << "1. Salary\n";
+            break;
+        case 2: 
+            cout << "2. Hourly\n";
+            break;
+        case 3:
+            cout << "3. Freelance\n";
+            break;
+        default:
+            cout << "4. please pick a number 1-3 \n";
+            break;
+    }
+   
+    double monthlyNetIncome = 0.0;
+
+    if (choice == 1){
+        double salary;
+        
+        cout <<"||enter Salary: " ;
+        cin >> salary;
+
+        double monthlyPay = salary / 12.0;
+        double taxPercent;
+        cout <<"||Enter estimate tax percentage: %";
+        cin >> taxPercent;
+        double netPay = AfterTax(monthlyPay, taxPercent);
+        monthlyNetIncome = netPay;
+
+        cout << fixed << setprecision(2);
+        cout << "monthly pay before taxes: $" << monthlyPay 
+        << "\n" << "monthly pay after taxes: $" << netPay;
+
+
+    } else if(choice == 2) {
+        double rate;
+        double hours;
+        cout << "||enter rate: " << endl;
+        cin >> rate;
+        cout << "||enter hours worked per week: " << endl;
+        cin >> hours;
+
+        double monthHour = hours * 4;
+
+        double pay = calculateHourly(rate,monthHour);
+
+        double taxPercent;
+        cout <<"||Enter estimate tax percentage: %";
+        cin >> taxPercent;
+
+        double netPay = AfterTax(pay,taxPercent);
+        monthlyNetIncome = netPay;
+
+        cout << fixed << setprecision(2);
+
+        cout << "pay before taxes: " << pay 
+        << "\n" << "pay after taxes: " << netPay << "\n";
+        
+    } else if (choice == 3) {
+        double cash;
+        double taxPercent;
+        cout << "||how much do you make a month: " ;
+        cin >> cash;
+
+        cout << "||Enter estimate tax percentage: %";
+        cin >> taxPercent;
+
+        double netPay = AfterTax(cash,taxPercent);
+        monthlyNetIncome = netPay;
+
+        cout << fixed << setprecision(2);
+
+        cout << "pay before taxes: " << cash 
+        << "\n" << "pay after taxes: " << netPay << "\n"; 
+    }
+
+
+    cout << "\n";
+    cout << "|";
+    for (int s = 1; s <= 3; s++ ){
+        for (int k = 1; k <= 2; k++){
+            cout << setw(2) << " _____ ______";
+        }
+        cout << setw(2) << "|";
+    }
+
+    //collect monthly expenses
+    double totalBills = 0.0;
+    double bill;
+    // ask user if have bills.
+    string yes = "yes";
+    string userInput;
+    cout << "\n||Do you have any bills? yes or no? \n";
+    cin >> userInput;
+    //repeats if user input is invalid.
+    while (userInput != "yes" && userInput != "no"){
+        cout << "invalid answer. try again (yes/no) ";
+        cin >> userInput;
+    }
+    //checks if answer is right after validation
+    bool answer = answerQuestion(userInput,yes);
+
+    if (answer) {
+        //questions for bill amounts
+        cout << "||Enter each bill as a monthly amount.\n";
+        while(answer){
+            cout << "||enter a monthly bill amount: $";
+            cin >> bill;
+            while (bill < 0){
+                cout << "please enter a positive number: $";
+                cin >> bill;
+            }
+
+            totalBills = totalBills + bill;
+            cout << "||do you have any other bills? yes or no: ";
+            cin >> userInput;
+
+            while (userInput != "yes" && userInput != "no"){
+                cout << "please enter yes or no. ";
+                cin >> userInput;
+            }
+
+        answer = answerQuestion(userInput,yes);
+    }
+
+    } else if (userInput == "no") {
+        cout << "great you have no bills. \n";
+    } else {
+        cout << "Please enter yes or no." << endl;
+    }
+
+//Displays final verdict
+    double remainingMoney = monthlyNetIncome -totalBills;
+    cout << fixed << setprecision(2);
+    cout << setw(57) << "SAVINGS SUMMARY" << endl;
+    cout << "saving for: " << goal << endl;
+
+    if (hasGoal) {
+        cout << "Target amount: " << goalAmount << endl;
+    }
+
+    cout << "Monthly income after taxes: $" << monthlyNetIncome << endl;
+    cout << "Total monthly expenses: $" << totalBills << endl;
+
+    if (remainingMoney > 0){
+        cout << "money left after expenses: $" << remainingMoney << endl;
+
+        cout << "---------------CAUTION: YOU DECIDE HOW MUCH GOES INTO SAVINGS.---------------" << endl;
+    } else if(remainingMoney <= 0 ) {
+        cout << "Sorry you dont have any money to save." << endl;
+    }
+
+// spacing for end of menu
+    cout << "\n";
+    cout << "|";
+    for (int g = 1; g <= 3; g++ ){
+        for (int a = 1; a <= 2; a++){
+            cout << setw(2) << " _____ ______";
+        }
+        cout << setw(2) << "|";
+    }
+
+
+    return 0;
+
+}
