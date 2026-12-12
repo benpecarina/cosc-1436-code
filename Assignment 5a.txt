@@ -1,0 +1,121 @@
+//Description: A guessing game with a custom limit, attempt counter, replay option, and best score. The program will tell the user if their guess is too high or too low.
+//Author: Ben Pecarina
+//Date: 10/17/2026
+
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main() {
+    srand(static_cast<unsigned int>(time(0)));
+    int randomNum;
+    int attempts;
+    int bestScore = 0;
+    int guess;
+    int upperLimit;
+    char playAgain = 'y';
+
+    cout << "Welcome to the guessing game! \n" ;
+
+    do {
+        cout << "Choose the upper guessing limit: ";
+        cin >> upperLimit;
+
+        while (upperLimit < 1) {
+            cout << "Please enter a number greater than 0: ";
+            cin >> upperLimit;
+        }
+    randomNum = rand() % upperLimit + 1;
+    attempts = 0;
+
+    cout << "I'm thinking of a number! What is it? " ;
+
+    while (true) {
+    cin >> guess;
+    attempts++;
+        if (guess == randomNum) {
+        cout << "You guessed it! Thanks for playing!\n";
+        cout << "Number of attempts: " << attempts << endl;
+        break;
+        } else if (guess > randomNum) {
+        cout << "Too high. Try again: ";
+        } else if (guess < randomNum) {
+        cout << "Too low. Try again: ";
+        }
+    }
+    if (bestScore == 0) {
+        bestScore = attempts;
+        cout << "your 1st score sets the best score: " << bestScore << endl;
+    } else if (attempts < bestScore) {
+        bestScore = attempts;
+        cout << "Nice you got a new best score! you beat your previous record!\n";
+        cout << "Best Score: " << bestScore << endl;
+    }else {
+        cout << "Best Score: " << bestScore << endl;
+    }
+
+    cout << "Play again? (y/n): ";
+    cin >> playAgain;
+}   while (playAgain == 'y' || playAgain == 'Y'); 
+
+    cout << "Thanks for playing! Goodbye.\n";
+    return 0;  
+}
+
+
+
+--------------OUTPUT-------------------
+---EXECUTION 1:
+
+Welcome to the guessing game! 
+Choose the upper guessing limit: 50
+I'm thinking of a number! What is it? 32
+Too high. Try again: 10
+Too low. Try again: 25
+You guessed it! Thanks for playing!
+Number of attempts: 3
+your 1st score sets the best score: 3
+Play again? (y/n): y
+Choose the upper guessing limit: 44
+I'm thinking of a number! What is it? 12
+Too low. Try again: 51
+Too high. Try again: 22
+Too high. Try again: 33
+Too high. Try again: 12
+Too low. Try again: 14
+Too high. Try again: 13
+You guessed it! Thanks for playing!
+Number of attempts: 7
+Best Score: 3
+Play again? (y/n): y
+Choose the upper guessing limit: 5
+I'm thinking of a number! What is it? 2
+Too high. Try again: 1
+You guessed it! Thanks for playing!
+Number of attempts: 2
+Nice you got a new best score! you beat your previous record!
+Best Score: 2
+Play again? (y/n): n
+Thanks for playing! Goodbye.
+
+
+
+
+---EXECUTION 2:
+
+Welcome to the guessing game! 
+Choose the upper guessing limit: 17
+I'm thinking of a number! What is it? 2
+Too low. Try again: 5
+Too low. Try again: 14
+Too high. Try again: 10
+Too low. Try again: 12
+You guessed it! Thanks for playing!
+Number of attempts: 5
+your 1st score sets the best score: 5
+Play again? (y/n): n
+Thanks for playing! Goodbye.
+
+
+

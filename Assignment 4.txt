@@ -1,0 +1,138 @@
+//description: Harry potter battle program, based on the users actions it will display if harry wins or not.
+//Class meeting time: Online
+//Ben Pecarina
+//9/28/2026
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int starting_Hp ;
+    int ending_Hp;
+    int choice = 0;
+    const int cornish_Pixie = 20;
+    const int gNome = 40;
+    const int baSilisk = 80;
+    const int dRagon = 100;
+    
+    cout << "Help, Harry Potter is being attacked! " << endl;
+    cout << "How much health should he start with? (1-100): ";
+    cin >> starting_Hp ;
+    
+    cout << "what creature is attacking? " << endl; 
+    cout << "1. Cornish Pixie\n";
+    cout << "2. Gnome\n";
+    cout << "3. Basilisk\n";
+    cout << "4. Dragon\n";
+    cout << "Enter your choice: " ;
+    cin >> choice ;
+    
+    switch (choice) {
+        case 1: 
+            cout << "Harry is attacked by Cornish Pixie which deals "<< cornish_Pixie <<" damage." << endl;
+            ending_Hp = starting_Hp - cornish_Pixie ;
+            break;
+        case 2:     
+            cout << "Harry is attacked by Gnome which deals "<< gNome << " damage." << endl;
+            ending_Hp = starting_Hp - gNome ;
+            break;
+        case 3:
+            cout << "Harry is attacked by Basilisk which deals "<< baSilisk  << " damage." << endl;
+            ending_Hp = starting_Hp - baSilisk ;
+            break;
+        case 4:
+            cout << "Harry is attacked by Dragon which deals " << dRagon  << " damage. " << endl;
+            ending_Hp = starting_Hp - dRagon ;
+            break;
+        default:
+            cout << "Sorry. " << choice << " isn't a valid creature. I guess Harry just doesn't want to fight! " << endl;
+            break; 
+    }
+    
+    if (choice >= 1 && choice <= 4) {
+        cout << "Harry ends with " << ending_Hp << " health.\n"; 
+        
+        if (ending_Hp > 0) {
+            cout << "He survives!\n";
+        
+    }
+        else{
+            cout << "oh no...he didn't make it.\n";
+        }
+}
+
+return 0;
+}
+
+
+-------------------PROGRAM OUTPUT-----------------------
+
+run 1:
+ 
+Help, Harry Potter is being attacked! 
+How much health should he start with? (1-100): 75
+what creature is attacking? 
+1. Cornish Pixie
+2. Gnome
+3. Basilisk
+4. Dragon
+Enter your choice: 1
+Harry is attacked by Cornish Pixie which deals 20 damage.
+Harry ends with 55 health.
+He survives!
+
+run 2:
+
+Help, Harry Potter is being attacked! 
+How much health should he start with? (1-100): 30
+what creature is attacking? 
+1. Cornish Pixie
+2. Gnome
+3. Basilisk
+4. Dragon
+Enter your choice: 2
+Harry is attacked by Gnome which deals 40 damage.
+Harry ends with -10 health.
+oh no...he didn't make it.
+
+run 3:
+
+Help, Harry Potter is being attacked! 
+How much health should he start with? (1-100): 90
+what creature is attacking? 
+1. Cornish Pixie
+2. Gnome
+3. Basilisk
+4. Dragon
+Enter your choice: 3
+Harry is attacked by Basilisk which deals 80 damage.
+Harry ends with 10 health.
+He survives!
+
+run 4:
+
+Help, Harry Potter is being attacked! 
+How much health should he start with? (1-100): 100
+what creature is attacking? 
+1. Cornish Pixie
+2. Gnome
+3. Basilisk
+4. Dragon
+Enter your choice: 4
+Harry is attacked by Dragon which deals 100 damage. 
+Harry ends with 0 health.
+oh no...he didn't make it.
+
+run 5:
+
+Help, Harry Potter is being attacked! 
+How much health should he start with? (1-100): 75
+what creature is attacking? 
+1. Cornish Pixie
+2. Gnome
+3. Basilisk
+4. Dragon
+Enter your choice: 7
+Sorry. 7 isn't a valid creature. I guess Harry just doesn't want to fight! 
+
+

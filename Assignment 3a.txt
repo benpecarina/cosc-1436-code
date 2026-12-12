@@ -1,0 +1,28 @@
+//Description: A program that asks the user for a whole number of dollars to convert into two crypto currencies, Bitcoin and Dogecoin.
+//Name: Ben Pecarina
+//Date: 9/18/2026
+
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+int main(){
+    int dollars;
+    const double DOGE_PER_DOLLAR = 12.81;
+    const double BTC_PER_DOLLAR = .000023;
+    
+    cout << "Please enter a dollar amount to convert into Bitcoin and Dogecoin:  " << endl;
+    cin >> dollars;
+    cout << endl;
+    cout << "Using the conversion rates of " << BTC_PER_DOLLAR 
+         << " Bitcoin per dollar and " << DOGE_PER_DOLLAR 
+         << " Dogecoin per dollar: " << endl << endl;
+    cout << fixed << showpoint << setprecision(3);
+    cout <<dollars<< " dollars = "
+         << dollars * BTC_PER_DOLLAR << " Bitcoin "<< endl;
+         
+    cout << dollars<< " dollars = "
+         << dollars * DOGE_PER_DOLLAR << " Dogecoin "<< endl;
+         
+    return 0;
+}

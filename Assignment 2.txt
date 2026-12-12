@@ -1,0 +1,18 @@
+//program: Calculate twitter followers, Kalen Deboer started 2026 with 49800 followers. He had a 42% increase in followers after the Alabama announcement which is 20916. He ended the week with 70716 total followers
+//Author: Ben Pecarina
+//Date: 9/9/2026
+
+#include <iostream>
+using namespace std;
+int main () {
+    int startingFollowers = 49800;
+    int newFollowers = startingFollowers * 0.42;
+    int totalFollowers = startingFollowers + newFollowers;
+
+    cout <<"Starting followers: " << startingFollowers << endl;
+    cout <<"Followers gained after announcement: " << newFollowers << endl;
+    cout <<"Total followers: " << totalFollowers << endl;
+    return 0;
+}
+
+

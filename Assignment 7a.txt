@@ -1,0 +1,62 @@
+//Program: A fortune cookie generator, the user opens a fortune cookie and recieves a random message about their future, success, or life
+//Author: Ben Pecarina
+//Section: COSC 1436-90003
+
+#include <iostream>
+#include <cstdlib>
+#include <string>
+using namespace std;
+
+string getFortune( string message[], int count) {
+    int randomFortune = rand() % count;
+
+    return message[randomFortune];
+}
+
+int main() {
+
+    srand(10);
+    string index[] = {"Great success is waiting for you!", "Something wonderful will happen this week. "
+                     , "Your hard work will pay off soon.", "A surprise is coming your way.", "Today is your lucky day! "
+                     ,"A new opportunity will change your future.", "Be patient. Good things take time."
+                     , "Your next adventure will be unforgettable!"  };
+
+    int count = 8; 
+    string name;
+    char again;
+    cout << "===== FORTUNE COOKIE GENERATOR =====" << endl;
+
+    cout << "What is your name?  " ;
+    getline(cin, name);
+
+    do {
+        cout << "\nHello, " << name << "!\n" << "Opening your fortune cookie...\n";
+
+        cout << "Your fortune: " << getFortune(index , count) << endl;
+
+        cout << "Would you like another fortune? y/n: ";
+        cin >> again;
+        
+    } while (again == 'y' || again == 'Y');
+    cout << "Thank you for playing, " << name << "!" << endl;
+    cout << "Have a wonderful day!";
+
+}
+
+
+======== OUTPUT ========
+
+===== FORTUNE COOKIE GENERATOR =====
+What is your name?  Ben
+
+Hello, Ben!
+Opening your fortune cookie...
+Your fortune: Your next adventure will be unforgettable!
+Would you like another fortune? y/n: y
+
+Hello, Ben!
+Opening your fortune cookie...
+Your fortune: Great success is waiting for you!
+Would you like another fortune? y/n: n
+Thank you for playing, Ben!
+Have a wonderful day!

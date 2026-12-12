@@ -1,0 +1,37 @@
+//Description: small mad lib program where the user supplies random values and those values are placed into slots in a preset story line.
+//Name: Ben pecarina 
+//Date: 9/24/2026
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    int numberOfPlayers;
+    string teamName;
+    string weaponChoice;
+    
+    cout <<"its time to escape the mall, Zombies have taken over completely! " << endl;
+    cout << "enter player count: " ;
+    cin >> numberOfPlayers;
+    
+    cin.ignore();
+    
+    cout << "enter team name: ";
+    getline(cin, teamName);
+    
+    cout << "enter your weapon choice: ";
+    getline(cin, weaponChoice);
+    
+    cout << endl;
+    cout << "---- HURRY ITS TIME TO ESCAPE THE MALL! -----" << endl;
+    cout << teamName << ", "<< numberOfPlayers << " players, rush to the maintenance room and "
+         << "grab the " << weaponChoice << " off the locker. " << endl;
+         
+    cout << "we don't have much time left... zombies are breaking down the doors... eliminate them with the " <<weaponChoice <<" and get through the crowd " << endl;
+    
+    cout << "OK, " <<teamName << " you made it to the front door, break the lock off the door ......"
+    << " nice, you escaped successfully but zombies are still everywhere , safe travels!" << endl;
+    
+    return 0;
+}
